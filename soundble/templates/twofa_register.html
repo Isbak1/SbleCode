@@ -1,0 +1,28 @@
+{% extends "theme.html" %}
+{% block title %}2FA{% endblock %}
+
+
+{% block content %}
+<h5 id='message'>{{message}}</h5>
+{% if user.twofa_enabled == False %}
+    <h4>
+        {{ user.username }} does not have 2FA enabled <br>
+    </h4>
+{% else %}
+    <h4>
+        {{ user.username }} has 2FA enabled <br>
+    </h4>
+{% endif %}
+<p>
+    Enter the secret code or scan the QR code <br>
+   Secret Code: {{ user.otp_secret}} <br> 
+    <!-- Key : {{ user.twofa_device_id}} <br> --> 
+    QR Code: <br>
+    <img src="{{ qrcode(user.otp_secret) }}"> 
+    <!--<img src="{{ url_for('authentication.generate_qr', secret=user.otp_secret) }}" alt="QR Code"> --> 
+</p>
+<br>
+<br>
+<div><a href="/twofa_login">2FA</a></div>
+
+{% endblock %}

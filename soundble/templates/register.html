@@ -1,0 +1,20 @@
+{% extends "theme.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %} <br>
+<h5 id='message'>{{message}}</h5>
+<form method="post">
+    <div class="form-group"> <br>
+        <label for="username">Username</label>
+        <input class="form-control" name="username" id="username" required> <br>
+        <label for="email">Email</label>
+        <input class="form-control" name="email" id="email" required> <br>
+        <label for="password">Password - Must be alphanumeric, have one uppercase and lower case letter and have a special character!</label>
+        <input class="form-control" type="password" name="password" id="password" required> <br>
+        <label for="password">Confirm Password</label>
+        <input class="form-control" type="password" name="password2" id="password2" required> <br>
+        <input class="btn btn-primary" type="submit" value="Register">
+       <!-- <a href='/login' class="btn btn-primary" id="btn-submit">Login</a> -->
+    </div>
+</form>
+{% endblock %}
